@@ -47,6 +47,9 @@ import { WorkforceModule } from './workforce/workforce.module';
 import { AssetsModule } from './assets/assets.module';
 import { CommerceModule } from './commerce/commerce.module';
 import { PlatformModule } from './platform/platform.module';
+import { HomeModule } from './platform/home/home.module';
+
+import { AppController } from './app.controller';
 
 @Module({
   imports: [
@@ -56,6 +59,7 @@ import { PlatformModule } from './platform/platform.module';
     }),
     EventsModule,
     PlatformModule,
+    HomeModule,
     GeoModule,
     VerificationModule,
     TrustModule,
@@ -101,7 +105,7 @@ import { PlatformModule } from './platform/platform.module';
     AdminModule,
     FarmPlansModule,
   ],
-  controllers: [],
+  controllers: [AppController],
   providers: [],
 })
 export class AppModule {}

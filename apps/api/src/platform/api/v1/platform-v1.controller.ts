@@ -22,7 +22,7 @@ import {
   ExternalAnalyticsDto,
 } from '../dto/platform.dto';
 
-@Controller(['api/v1', 'v1'])
+@Controller('v1')
 export class PlatformV1Controller {
   private farms: ExternalFarmDto[] = [
     {
@@ -220,3 +220,4 @@ export class PlatformV1Controller {
     return { success: true, version: 'v1', data };
   }
 }
+

@@ -4444,6 +4444,37 @@ model ApiRequestLog {
   @@index([timestamp])
 }
 
+model HomeCard {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String
+  priority    Int      // 1 = HIGH, 2 = MEDIUM, 3 = LOW
+  title       String
+  subtitle    String?
+  actionUrl   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id            String   @id @default(uuid())
+  userId        String
+  title         String
+  description   String?
+  priority      Int      // 1=HIGH,2=MEDIUM,3=LOW
+  dueAt         DateTime?
+  status        String   @default("PENDING") // PENDING, DONE, EXPIRED
+  referenceType String?  // e.g., "Booking", "Payment"
+  referenceId   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+
+
+
+
+
 
 
 
