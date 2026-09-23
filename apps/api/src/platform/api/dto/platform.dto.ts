@@ -92,3 +92,4 @@ export interface ExternalAnalyticsDto {
   totalTransactionVolumeInr: number;
   generatedAt: string;
 }
+

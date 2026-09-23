@@ -44,3 +44,4 @@ export enum ApiScope {
 }
 
 export const ALL_SCOPES = Object.values(ApiScope);
+
