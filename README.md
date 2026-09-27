@@ -1,11 +1,11 @@
 # RuralConnect — Open Rural Platform & Ecosystem
 
-[![Build & Test](https://img.shields.io/badge/Milestones-1_through_23_Verified-00C853?style=for-the-badge&logo=checkmarx&logoColor=white)](./scripts/verify_modules.py)
+[![Build & Test](https://img.shields.io/badge/Milestones-1_through_24_Verified-00C853?style=for-the-badge&logo=checkmarx&logoColor=white)](./scripts/verify_modules.py)
 [![API Version](https://img.shields.io/badge/REST_API-v1.0.0-blue?style=for-the-badge&logo=openapi-initiative&logoColor=white)](./packages/data-contracts/)
-[![Database](https://img.shields.io/badge/Neon_PostgreSQL-50+_Entities-00E5FF?style=for-the-badge&logo=postgresql&logoColor=black)](./packages/database/prisma/schema.prisma)
+[![Database](https://img.shields.io/badge/Neon_PostgreSQL-52+_Entities-00E5FF?style=for-the-badge&logo=postgresql&logoColor=black)](./packages/database/prisma/schema.prisma)
 [![Android APK](https://img.shields.io/badge/Download-Android_APK_(v1.0.0)-00C853?style=for-the-badge&logo=android&logoColor=white)](https://github.com/kuruvamunirangadu/Rural-connectivity/releases)
 
-**RuralConnect** is an open rural platform and decentralized ecosystem designed to connect farmers, tractor owners, skilled workers, contractors, agri-input suppliers, local businesses, FPOs, buyers, logistics providers, financial institutions, and agricultural researchers into a unified, interoperable digital platform.
+**RuralConnect** is an open rural operating system and decentralized ecosystem designed to connect farmers, tractor owners, skilled workers, contractors, agri-input suppliers, local businesses, FPOs, buyers, logistics providers, financial institutions, and agricultural researchers into a unified, peaceful, and highly accessible digital platform.
 
 ---
 
@@ -14,37 +14,28 @@
 RuralConnect is built on a clean **Modular Monolith** with clear internal boundaries, reliable transactional outbox event streams, double-entry ledger bookkeeping, and versioned public data contracts:
 
 ```
-                                  RURALCONNECT OPEN PLATFORM
+                              RURALCONNECT RURAL OPERATING SYSTEM
                                                │
-             ┌─────────────────────────────────┼─────────────────────────────────┐
-             ↓                                 ↓                                 ↓
-     DEVELOPER PORTAL & APIs          ENTERPRISE INTEGRATIONS            OFFLINE FIELD SYNC
-   • REST API v1 (/api/v1/...)       • Logistics (Delhivery/Shadowfax)  • Offline Queue & Sync
-   • API Keys (rc_live_ / rc_test_)  • Payments (NPCI UPI / Razorpay)   • PlatformDevice Registry
-   • Scoped RBAC & Rate Limiter      • FPO ERP (e-NAM / Agrim)          • 409 Version Conflict Guard
-   • Webhooks (HMAC-SHA256)          • AgriTech (Satellite/IoT/Weather) • Background Data Exports
-   • Data Classification & Policies  • Messaging (WhatsApp/Voice/SMS)   • Regional I18n & Voice NLU
-             │                                 │                                 │
-             └─────────────────────────────────┼─────────────────────────────────┘
+                                             TODAY
                                                │
-                                ┌──────────────┴──────────────┐
-                                ↓                             ↓
-                       DOMAIN EVENT BUS               TRANSACTIONAL OUTBOX
-                     (Event Envelope v1)             (Atomic DB Persistence)
-                                │                             │
-                                └──────────────┬──────────────┘
+                 ┌─────────────────────────────┼─────────────────────────────┐
+                 ↓                             ↓                             ↓
+               FARM                          WORK                          MONEY
+           (Crops & Land)              (Jobs & Crews)              (Ledger & Payouts)
+                 │                             │                             │
+                 └─────────────────────────────┼─────────────────────────────┘
                                                ↓
-                                   IDEMPOTENT EVENT CONSUMERS
-                                  (ProcessedEvents Deduplication)
+                                            MARKET
+                                (Tractors, Inputs & Produce)
                                                │
-             ┌───────────────────┬─────────────┴─────┬───────────────────┐
-             ↓                   ↓                   ↓                   ↓
-       CORE BOOKING          WORKFORCE            COMMERCE            FINANCE
+                                               ↓
+                                   OPEN DEVELOPER PLATFORM
+                             (REST v1, Webhooks & Enterprise)
 ```
 
 ---
 
-## 🌾 Complete 23-Milestone Capability Map
+## 🌾 Complete 24-Milestone Capability Map
 
 | Milestone | Domain / Module | Core Capabilities |
 | :--- | :--- | :--- |
@@ -71,6 +62,7 @@ RuralConnect is built on a clean **Modular Monolith** with clear internal bounda
 | **M21** | **Rural Commerce & Local Businesses** | Local merchants, repair shops, mechanics, spare parts compatibility checker, and hyperlocal delivery. |
 | **M22** | **Unified Identity & Double-Entry Wallet** | Multi-role financial identity, mathematical double-entry ledger balance ($\sum\text{Debits} = \sum\text{Credits}$), 3-tier balances (Available, Pending, Held), instant UPI payouts, and gateway reconciliation. |
 | **M23** | **Open Platform & Interoperability** | Versioned REST API v1 (Zero Prisma leaks), Transactional Outbox, Idempotent Event Bus, Scoped API Keys, HMAC-SHA256 Webhooks, 5 Enterprise Adapters, Offline Sync & 409 Conflict Guard, Regional I18n (Telugu/Hindi), Voice NLU, and Developer Portal. |
+| **M24** | **Rural OS & Unified Super-App Experience** | **One Unified Home** answering *"What do I need to do today?"*, **Role-Aware Home** (Farmer, Tractor Owner, Worker, Contractor, Shopkeeper, Equipment Owner), **Today's Action Center** with deterministic priority engine, **Farm-Centric Digital Record** (Operational Status), **Unified Search** with voice (🎙️ English & Telugu), **Peaceful Village Design System** (Paddy Green, Sunlight Amber, Earth Ivory), and **Cross-Module Workflows**. |
 
 ---
 
@@ -89,11 +81,11 @@ Get the standalone native Android application for direct offline/field installat
 
 ## 🌐 Interactive Web Portals & Cockpits
 
-When running the web application, access all 26 role cockpits and platforms directly:
+When running the web application, access all role cockpits, workspaces, and platforms directly:
 
 | Route | Cockpit / Portal | Description |
 | :--- | :--- | :--- |
-| [`/`](http://localhost:3000/) | **Home Dashboard** | Ecosystem navigation, role switcher, and live operational stats. |
+| [`/`](http://localhost:3000/) | **Rural OS Home (గ్రామ సేవ)** | Today's Action Center, 6-Persona Workspaces, Machine dispatch, Voice search, and Mandi rates. |
 | [`/developers/`](http://localhost:3000/developers/) | **Developer Portal** | REST v1 API sandbox, API key manager, webhooks HMAC tester, outbox monitor, offline sync simulator, enterprise telemetry, and voice NLU tester. |
 | [`/wallet/`](http://localhost:3000/wallet/) | **Unified Wallet** | 3-tier balance cards, unified multi-domain timeline, escrow holds, instant UPI withdrawals, and double-entry ledger explorer. |
 | [`/farmer/`](http://localhost:3000/farmer/) | **Farmer Cockpit** | Tractor hiring, seasonal farm planner, soil telemetry, and crop disease diagnosis. |
@@ -164,9 +156,11 @@ Accept: application/json
 ```text
 ruralconnect/
 ├── apps/
-│   ├── api/                     # NestJS 10 backend with 32 domain modules & platform engine
+│   ├── api/                     # NestJS 10 backend with 33 domain modules & platform engine
 │   │   └── src/
-│   │       ├── platform/        # Milestone 23 Open Platform (Outbox, Webhooks, Adapters, Sync)
+│   │       ├── platform/        # Milestone 23/24 Open Platform & Home Services
+│   │       │   ├── home/        # Milestone 24 Action Center & Home Card Engine
+│   │       │   └── ...          # Outbox, Webhooks, Adapters, Sync
 │   │       ├── finance/         # Milestone 22 Double-Entry Ledger & Unified Wallet
 │   │       ├── commerce/        # Milestone 21 Rural Commerce & Local Businesses
 │   │       ├── assets/          # Milestone 20 Machinery Rentals & Custom Hiring Centers
@@ -174,6 +168,7 @@ ruralconnect/
 │   │       └── ...              # Milestones 1-18 Domain Modules
 │   ├── web/                     # Next.js 14 web app & Capacitor native Android container
 │   │   └── src/app/
+│   │       ├── page.tsx         # Milestone 24 Unified Rural OS Super-App Experience
 │   │       ├── developers/      # Milestone 23 Interactive Developer Portal
 │   │       ├── wallet/          # Milestone 22 Unified Financial Identity Dashboard
 │   │       └── ...              # 26 Role Cockpits & Marketplaces
@@ -181,11 +176,11 @@ ruralconnect/
 ├── packages/
 │   ├── data-contracts/          # Explicit public DTOs & Event Envelopes (Zero DB Leaks)
 │   ├── i18n/                    # Localization dictionaries (Telugu, Hindi, English)
-│   ├── database/                # Prisma schema (50+ models) & Neon PostgreSQL migrations
+│   ├── database/                # Prisma schema (52+ models including HomeCard & Task) & Neon PostgreSQL migrations
 │   ├── matching-engine/         # Deterministic 2-stage geospatial & ranking engine
 │   └── shared-types/            # Shared cross-boundary TypeScript types
 ├── scripts/
-│   ├── verify_modules.py        # Master verification test suite (Milestones 1 to 23)
+│   ├── verify_modules.py        # Master verification test suite (Milestones 1 to 24)
 │   └── repair_git.ps1           # Windows Git index self-healing utility
 └── README.md
 ```
@@ -195,7 +190,7 @@ ruralconnect/
 ## 🛠️ Getting Started
 
 ### Prerequisites
-- **Node.js 20+** & **pnpm 8+**
+- **Node.js 20+** & **pnpm 8+** (or npm)
 - **Python 3.10+** (for verification test runner)
 - **PostgreSQL 15+** (or Neon Cloud PostgreSQL connection)
 
@@ -213,50 +208,10 @@ pnpm install
 pnpm --filter @ruralconnect/database db:push
 
 # 4. Start Backend API & Frontend Web Dev Servers
-pnpm --filter @ruralconnect/api run dev    # Backend API on http://localhost:4000
-pnpm --filter @ruralconnect/web run dev    # Frontend Web on http://localhost:3000
-```
-
----
-
-## 🧪 Master Test Suite (Milestones 1–23)
-
-Run the full end-to-end algorithmic, architectural, and lifecycle verification suite:
-
-```bash
-python scripts/verify_modules.py
-```
-
-### Verification Output:
-```text
-=================================================================
-   RURALCONNECT FULL ARCHITECTURAL & USER-ROLE VERIFICATION SUITE
-=================================================================
-[PASS] M1-M18 Domain & Operational Tests Passed
-[PASS] M19: Rural Workforce, Jobs & Skill Marketplace
-[PASS] M20: Rural Asset Rental, Equipment Sharing & Machinery Marketplace
-[PASS] M21: Rural Commerce & Local Business Marketplace
-[PASS] M22: Rural Identity, Wallet & Unified Transaction Layer
-[PASS] M23: Rural Data Platform, Interoperability & Open Architecture
-=================================================================
-[SUCCESS] ALL MILESTONES 1 THROUGH 23 TESTS PASSED (0 ERRORS)!
-=================================================================
-```
-
----
-
-## 🔧 Troubleshooting & Self-Healing Utilities
-
-### Git Index Repair on Windows
-If a background file watcher or build process locks `.git/index` producing `fatal: .git/index: index file smaller than expected`, run the included self-healing script:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/repair_git.ps1
-```
-
-Or execute directly:
-```powershell
-if (Test-Path .git/index) { Remove-Item .git/index -Force; git reset }
+npm run dev
+# or concurrently:
+# Backend API: http://localhost:4000
+# Frontend Web: http://localhost:3000
 ```
 
 ---
