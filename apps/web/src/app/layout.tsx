@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'RuralConnect CyberAgri OS | Next-Gen Rural Resource Grid',
-  description: 'AI-driven agricultural machinery dispatch, smart contracts, and rural resource network',
+  title: 'RuralConnect | గ్రామ సేవ - Rural Operating System',
+  description: 'Simple, peaceful, and connected village platform for Farmers, Tractor Owners, Workers, and Rural Communities',
 };
 
 export default function RootLayout({
@@ -18,8 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} bg-[#070B14] text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200`}>
+    <html lang="en">
+      <body className={`${inter.className} bg-[#F7F9F5] text-stone-800 min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-900`}>
         {children}
       </body>
     </html>
